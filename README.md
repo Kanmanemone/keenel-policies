@@ -4,7 +4,7 @@ KEEN·EL이 개발한 앱의 정책 문서와 GitHub Pages용 웹페이지를 �
 
 | 앱 | 문서 원본 | 공개용 HTML |
 | --- | --- | --- |
-| Swemo | [개인정보처리방침](content/swemo/privacy-policy.md) | [swemo/privacy/](docs/swemo/privacy/index.html) |
+| Swemo | [개인정보처리방침 (한국어)](content/swemo/privacy-policy.md) · [English](content/swemo/privacy-policy.en.md) | [swemo/privacy/](docs/swemo/privacy/index.html) |
 
 ## 개정 방법
 

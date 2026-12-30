@@ -1,5 +1,7 @@
 # Swemo 개인정보처리방침
 
+**Language:** [English](privacy-policy.en.md) | 한국어
+
 시행일 2026년 12월 22일 · 버전 1.0
 
 Swemo는 회원가입 없이 쓰는 메모 앱입니다. 메모는 기기에 저장되며, 개발자 KEEN·EL은 메모 내용을 받거나 열람하지 않습니다.

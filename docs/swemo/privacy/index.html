@@ -14,7 +14,12 @@ header,footer{display:flex;align-items:center;justify-content:space-between;padd
 header{border-bottom:2px solid}
 strong{display:flex;align-items:center;gap:10px;font-size:1.35rem;letter-spacing:-.05em}
 strong:before{content:"";width:22px;height:25px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 70%,65% 100%,0 100%);border-radius:3px}
-h1{font-size:clamp(1.65rem,5vw,2.7rem);letter-spacing:-.065em;line-height:1.3;margin:52px 0 8px}
+h1{font-size:clamp(1.65rem,5vw,2.7rem);letter-spacing:-.065em;line-height:1.3;margin:28px 0 8px}
+.lang{margin:20px 0 0;font-size:.9rem;color:var(--sub);display:flex;align-items:center;gap:8px}
+.lang label{color:var(--ink);font-weight:600}
+.lang select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px;cursor:pointer}
+html[lang="en"] body{word-break:normal;letter-spacing:0}
+html[lang="en"] h1{letter-spacing:-.03em}
 .meta,footer,h2 span{color:var(--sub);font-size:.9rem}
 .lead{font-size:1.15rem;font-weight:550;margin:32px 0 42px}
 section,footer{border-top:1px solid var(--line)}
@@ -23,12 +28,20 @@ h2{font-size:1.23rem;margin:0;display:flex;gap:14px;align-items:baseline;line-he
 h2 span{font-variant-numeric:tabular-nums;font-weight:500}
 p{margin:14px 0 0}
 a{color:inherit;text-underline-offset:4px}
-@media print{section{break-inside:avoid}footer a{display:none}}
+@media print{section{break-inside:avoid}.lang,footer a{display:none}}
 </style>
 </head>
 <body>
 <main id="top">
 <header><strong>Swemo</strong>KEEN·EL</header>
+<div class="lang">
+  <label for="lang">Language</label>
+  <select id="lang">
+    <option value="ko" selected>한국어</option>
+    <option value="en">English</option>
+  </select>
+</div>
+<div data-lang="ko">
 <h1>Swemo 개인정보처리방침</h1>
 <div class="meta">시행일 2026년 12월 22일 · 버전 1.0</div>
 <p class="lead">Swemo는 회원가입 없이 쓰는 메모 앱입니다. 메모는 기기에 저장되며, 개발자 KEEN·EL은 메모 내용을 받거나 열람하지 않습니다.</p>
@@ -61,6 +74,54 @@ a{color:inherit;text-underline-offset:4px}
 <p>처리방침을 변경할 때는 변경 내용과 시행일을 이 페이지에 공지합니다. 이 방침은 2026년 12월 22일부터 시행합니다.</p>
 </section>
 <footer>© KEEN·EL<a href="#top">맨 위로 ↑</a></footer>
+</div>
+<div data-lang="en" hidden>
+<h1>Swemo Privacy Policy</h1>
+<div class="meta">Effective Date: December 22, 2026 · Version 1.0</div>
+<p class="lead">Swemo is a note-taking app that requires no account or sign-up. Notes are stored on your device, and the developer, KEEN·EL, neither receives nor accesses your note contents.</p>
+<section>
+<h2><span aria-hidden="true">01</span>Information Processed in the App</h2>
+<p>Swemo stores information needed to use the app—such as note contents, category information, and the last selected category—locally on your device. The developer does not collect this information or transmit it to external servers.</p>
+<p>The app does not provide its own cloud synchronization and does not collect names, email addresses, or device identifiers. It does not use tracking tools for advertising or usage analytics, and it does not provide users' personal information to third parties or outsource its processing to external parties.</p>
+</section>
+<section>
+<h2><span aria-hidden="true">02</span>Storage and Deletion of Notes</h2>
+<p>You can view, edit, and delete notes directly in the app. To clear all app data stored on your device at once, go to Android Settings → Apps → Swemo → Storage → Clear data. Menu names may vary depending on your device.</p>
+<p>Because the developer does not keep copies of your notes, deleted notes cannot be recovered. Please enable a screen lock on your device to prevent others from viewing your notes.</p>
+</section>
+<section>
+<h2><span aria-hidden="true">03</span>Device Backup and Restore</h2>
+<p>Depending on your Android settings and device environment, the operating system may back up app data or transfer it to another device. Even if you delete data on your device, copies may remain in existing backups. Check your device's backup settings and backup service for whether backups are enabled and how to delete them.</p>
+</section>
+<section>
+<h2><span aria-hidden="true">04</span>Children and Legal Representatives</h2>
+<p>Swemo is available without age restrictions. The app does not collect personal information from users, including children under 14. Parents or guardians may review and delete notes on the device together with the child.</p>
+</section>
+<section>
+<h2><span aria-hidden="true">05</span>Privacy Inquiries and Exercising Rights</h2>
+<p>Users and their legal representatives may email the developer, KEEN·EL, with requests for access, correction, deletion, or suspension of processing of personal information, or to report concerns. Please do not include original note contents or sensitive information.</p>
+<p>When you send an inquiry email, your sender email address and message contents are delivered to the developer. The developer uses this information solely to review and respond to your inquiry and deletes the related emails without delay once handling is complete. If retention is required by law, the information is retained for the legally required period.</p>
+<p>Contact: <a href="mailto:keenel.dev@gmail.com">keenel.dev@gmail.com</a></p>
+</section>
+<section>
+<h2><span aria-hidden="true">06</span>Changes to This Policy</h2>
+<p>When this policy changes, the changes and effective date will be announced on this page. This policy takes effect on December 22, 2026.</p>
+</section>
+<footer>© KEEN·EL<a href="#top">Back to top ↑</a></footer>
+</div>
 </main>
+<script>
+const titles={ko:'Swemo 개인정보처리방침',en:'Swemo Privacy Policy'};
+const sel=document.getElementById('lang');
+function setLang(l){
+  if(!titles[l])return;
+  document.documentElement.lang=l;
+  document.title=titles[l];
+  sel.value=l;
+  document.querySelectorAll('[data-lang]').forEach(el=>el.hidden=el.dataset.lang!==l);
+}
+sel.addEventListener('change',()=>setLang(sel.value));
+setLang(new URLSearchParams(location.search).get('lang'));
+</script>
 </body>
 </html>
